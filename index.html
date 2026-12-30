@@ -1,52 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Student webpage containing homework 3, part 1.">
-    <title>Homework 3: Part 1</title>
-    <link rel="stylesheet" href="style3.css"/>
-    <link rel="stylesheet" href="style_hw3.css"/>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;1,100;1,400&display=swap" rel="stylesheet">
-    <script src="hm3p1.js" async></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
-    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.13.1/jquery.validate.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive student grade calculator built with JavaScript.">
 
+    <title>Student Grade Calculator | Fabricio Vargas</title>
+
+    <link rel="stylesheet" href="style3.css">
+    <script src="hm3p1.js" defer></script>
 </head>
+
 <body>
 
-<h1>CNIT 133 Homework 3 - Functions: Part 1</h1>
-<ul class = "parts">
-    <li><a href = "https://fvargas78.github.io/hw3part1/">Part 1</a></li>
-    <li><a href = "https://fvargas78.github.io/hw3part2/">Part 2</a></li>
-    <li><a href = "https://fvargas78.github.io/hw3part3/">Part 3</a></li>
-    <li><a href = "https://fvargas78.github.io/hw3part4/">Part 4</a></li>
-</ul>
+    <header>
+        <h1>Student Grade Calculator</h1>
+        <p>Calculate your weighted academic performance</p>
+    </header>
 
-   <ul class="nav">
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw1/">Home</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw2/">Homework2</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw3/">Homework3</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw4/">Homework4</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw5/">Homework5</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw6/">Homework6</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw7/">Homework7</a></li>
-        <li><a class="w3-btn" href="https://fvargas78.github.io/hw8/">Homework8</a></li>
-    </ul>
-<h3> Student Grades</h3>
-<div id="content">
-    <form id="score_form" name="score_form">
-        <label for="homework">Homework Average: </label><input type="text" name="homework" id="homework" /><br><br>
-        <label for="midterm">Mid-term Exam Score: </label><input type="text" name="midterm" id="midterm"/><br><br>
-        <label for="final_exam">Final Exam Score: </label><input type="text" name="final_exam" id="final_exam"/><br><br>
-        <label for="participation">Participation: </label><input type="text" name="participation" id="participation"/><br><br>
-        <input type="button" value="Submit" class="submit" onclick="process()" />
-        <input type="button" value="Reset" id="reset" onclick="location.reload()"/><br><br>
-        <textarea id="result" rows="3"
-                  readonly></textarea>
-    </form>
-</div>
+    <nav>
+        <a href="https://fvargas78.github.io/portfolio/">
+            Back to Portfolio
+        </a>
+        <a href="https://fvargas78.github.io/hw3/">
+            All JavaScript Applications
+        </a>
+    </nav>
+
+    <main class="container">
+
+        <section class="calculator-card">
+
+            <h2>Enter Your Scores</h2>
+            <p>Enter whole numbers between 0 and 100.</p>
+
+            <form id="score_form"
+                  onsubmit="event.preventDefault(); process();">
+
+                <div class="form-group">
+                    <label for="homework">
+                        Homework Average (50%)
+                    </label>
+                    <input type="number" id="homework"
+                           name="homework" min="0" max="100"
+                           step="1" placeholder="Enter score" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="midterm">
+                        Midterm Exam (20%)
+                    </label>
+                    <input type="number" id="midterm"
+                           name="midterm" min="0" max="100"
+                           step="1" placeholder="Enter score" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="final_exam">
+                        Final Exam (20%)
+                    </label>
+                    <input type="number" id="final_exam"
+                           name="final_exam" min="0" max="100"
+                           step="1" placeholder="Enter score" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="participation">
+                        Participation (10%)
+                    </label>
+                    <input type="number" id="participation"
+                           name="participation" min="0" max="100"
+                           step="1" placeholder="Enter score" required>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn">
+                        Calculate Grade
+                    </button>
+
+                    <button type="reset" class="btn-secondary">
+                        Reset
+                    </button>
+                </div>
+
+                <div class="result-section">
+                    <label for="result">Your Results</label>
+                    <textarea id="result" rows="4"
+                              placeholder="Your grade will appear here"
+                              readonly aria-live="polite"></textarea>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Fabricio Vargas | Web Development Portfolio</p>
+    </footer>
 
 </body>
 </html>
